@@ -76,6 +76,71 @@ main:focus{outline:none}
 @keyframes apparait{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .temps{color:var(--bocage);font-weight:700;margin-bottom:.4rem;font-size:1rem}
 
+/* ---------- livrets à imprimer ---------- */
+.lv-outils{background:var(--teinte);border-radius:var(--r-moyen);padding:1rem 1.4rem;margin-bottom:2rem}
+.lv-outils p{margin:.2rem 0 .8rem}
+.livret section{margin-bottom:2.5rem}
+.lv-garde{border:3px solid var(--encre);border-radius:var(--r-moyen);padding:2rem 2.2rem}
+.lv-site{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--bocage);margin:0}
+.lv-garde h2{font-size:2.2rem;margin:.2rem 0 1.4rem}
+.lv-ident{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;margin-bottom:1.4rem}
+.lv-ident p{margin:0;display:flex;gap:.4rem;align-items:flex-end}
+.lv-ident span{flex:1;border-bottom:1px solid #555;height:1.2rem}
+.lv-obj{border-left:6px solid var(--bocage);background:#F2F8F7;padding:.8rem 1.2rem;margin-bottom:1.2rem}
+.lv-obj h3{margin:0 0 .3rem;font-size:1.1rem}
+.lv-obj ul{margin:0;padding-left:1.2rem}
+.lv-regle{font-weight:600}
+.lv-etape{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--bocage);margin:0}
+.livret h2{font-size:1.6rem;margin:.1rem 0 .6rem}
+.livret h3{font-size:1.15rem;color:var(--encre);margin:1rem 0 .4rem}
+.lv-fort{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--encre);font-size:1.15rem;border-left:6px solid var(--colza);padding-left:.8rem}
+.lv-galerie,.lv-quoi,.lv-ressentis{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem .9rem}
+.lv-galerie li,.lv-quoi li,.lv-ressentis li{border:1.5px solid #BFD9D6;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.lv-galerie b,.lv-quoi b,.lv-ressentis b{display:block;color:var(--encre)}
+.lv-quoi span{font-size:.9rem}
+.lv-ressentis i,.lv-cercles-zone i{display:block;color:var(--doux);font-size:.9rem}
+.lv-q{margin:.9rem 0;break-inside:avoid}
+.lv-qt{font-weight:700;margin:0 0 .2rem}
+.lv-aide{font-size:.9rem;color:var(--doux);margin:0 0 .2rem}
+.lignes span{display:block;height:2.1rem;border-bottom:1px solid #8A9597}
+.lv-cercles-zone{display:grid;grid-template-columns:300px 1fr;gap:1.2rem;align-items:start}
+.lv-cercles{width:300px;height:300px}
+.lv-cercles-zone dl{margin:0;font-size:.92rem}
+.lv-cercles-zone dt{font-weight:800;color:var(--encre)}
+.lv-cercles-zone dd{margin:0 0 .5rem}
+.lv-ranger,.lv-defi ul{list-style:none;padding:0}
+.lv-ranger li,.lv-defi li{display:flex;align-items:center;gap:.7rem;margin:.45rem 0}
+.case{flex:none;width:1.6rem;height:1.6rem;border:2px solid var(--encre);border-radius:6px;display:inline-block}
+.lv-defi li .case{width:1.1rem;height:1.1rem;border-radius:4px}
+.lv-deux{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.lv-deux > div{border:1.5px solid #BFD9D6;border-radius:12px;padding:.6rem .9rem}
+.lv-deux h3{margin-top:0}
+.lv-reco{background:#FFFBE6;border-color:var(--colza)!important}
+.lv-trio{border-collapse:collapse;width:100%;font-size:.93rem;margin:.6rem 0}
+.lv-trio th,.lv-trio td{border:1px solid #9FBFBA;padding:.45rem .6rem;text-align:left;vertical-align:top}
+.lv-trio thead th{background:#0B5C63;color:#fff}
+.lv-trio tbody th{background:#E3F0EC;width:8rem}
+.lv-chemin{padding-left:1.2rem}
+.lv-trois-ex{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lv-petit{font-size:.85rem;color:var(--doux)}
+.lv-defi{border:2px solid var(--colza);border-radius:12px;padding:.4rem 1rem .8rem;margin-top:1rem}
+@media screen and (max-width:860px){.lv-galerie,.lv-quoi,.lv-ressentis,.lv-deux,.lv-trois-ex,.lv-cercles-zone{grid-template-columns:1fr}.lv-ident{grid-template-columns:1fr}}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+  .livret{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .livret,.livret p,.livret li,.livret td{font-size:10.5pt;line-height:1.4}
+  .livret h2{font-size:17pt}
+  .lv-garde h2{font-size:24pt}
+  .lv-section{break-before:page}
+  .lv-saut{break-before:page;margin-top:0}
+  .lv-garde{min-height:240mm}
+  .lignes span{height:8.5mm}
+  .lv-cercles-zone{grid-template-columns:62mm 1fr}.lv-cercles{width:62mm;height:62mm}
+  .lv-galerie li,.lv-quoi li,.lv-ressentis li{padding:.3rem .6rem}
+  .lv-galerie li,.lv-quoi li,.lv-ressentis li,.lv-deux > div,.lv-trio,.lv-cercles-zone,.lv-defi li{break-inside:avoid}
+  .livret a{color:inherit;text-decoration:none}
+}
+
 /* ---------- objectifs ---------- */
 .objectifs{border-left:6px solid var(--bocage);background:#F2F8F7;border-radius:0 var(--r-petit) var(--r-petit) 0;padding:.7rem 1.1rem;margin:0 0 1.6rem;max-width:58rem}
 .objectifs summary{cursor:pointer;font-weight:700;color:var(--encre)}
@@ -1941,6 +2006,9 @@ VUES.animer=()=>`<div class="wrap vue fiche-animation">
     <li><span class="duree">10 min</span><div><strong>Clôture</strong><p>Tour de table : « Un regard que je vais demander, ou que je vais donner. » Rappeler les règles : c’est toi qui décides, rien n’est noté.</p></div></li>
   </ol>
   <p class="prose">En option, pour prolonger la séance longue : une séquence d’environ 45 minutes sur les compétences psychosociales et écopsychosociales : <a href="#animer-cps">Animer le Zoom sur les CPS et CEPS</a>.</p>
+  <h3 class="sous-titre">Livrets de l’apprenant, à imprimer</h3>
+  <p class="prose">Pour travailler sans écran, ou garder une trace entre deux séances : chaque temps existe en livret A4, avec les contenus du site et des espaces pour écrire. Les exemples s’adaptent à la formation choisie.</p>
+  <ul class="prose"><li><a href="#livret-1">Livret 1 : Reconnaître</a></li><li>Livret 2 : Rendre visible, et livret 3 : Agir (à venir)</li><li>Livret du Zoom CPS et CEPS, en option (à venir)</li></ul>
   <h3 class="sous-titre">Version courte : 90 minutes, sur un créneau de cours</h3>
   <p class="prose">Une séance sans pause, pour un créneau de cours. Elle ne va pas plus vite : elle retire des écrans. Chaque apprenant garde la même situation du début à la fin. Ce qui est écrit est lu ou relu à deux, rien n’est téléchargé : prévoyez des feuilles.</p>
   <ol class="deroule">
@@ -2319,6 +2387,101 @@ function choixPublicHTML(classe){return `<div class="choix-public ${classe||""}"
 document.addEventListener("click",e=>{const b=e.target.closest("[data-public]");if(!b)return;PUBLIC=b.dataset.public;afficher();majPiedPublic();});
 function majPiedPublic(){const z=document.getElementById("pied-public");if(z)z.innerHTML=choixPublicHTML("petit");}
 const REFLEXIONS={};
+
+/* ================= LIVRETS À IMPRIMER ================= */
+Object.assign(T,{"livret-1":0});
+function lvLignes(n){return `<div class="lignes" aria-hidden="true">${"<span></span>".repeat(n)}</div>`;}
+function lvQuestion(q,n,aide){return `<div class="lv-q"><p class="lv-qt">${q}</p>${aide?`<p class="lv-aide">${aide}</p>`:""}${lvLignes(n)}</div>`;}
+function livretOutils(n){return `<div class="lv-outils pas-imprime">
+  <p>Ce livret reprend le temps ${n} du site, avec des espaces pour écrire. Imprimez-le en A4, un exemplaire par apprenant. Les exemples s’adaptent à la formation choisie.</p>
+  ${choixPublicHTML()}
+  <div class="actions"><button class="btn plein" type="button" id="btn-imprimer-livret">Imprimer ou enregistrer en PDF</button><a class="btn" href="#animer">Retour à la fiche d’animation</a></div>
+  <p class="note">Dans la fenêtre d’impression, choisissez le format A4 et cochez « Graphiques d’arrière-plan » pour garder les couleurs des encadrés.</p>
+</div>`;}
+function livretGarde(n,titre){return `<section class="lv-garde">
+  <p class="lv-site">Mille façons de reconnaître</p>
+  <h2>Livret ${n} : ${titre}</h2>
+  <div class="lv-ident"><p>Prénom : <span></span></p><p>Classe : <span></span></p><p>Date : <span></span></p></div>
+  <div class="lv-obj"><h3>À la fin de ce temps, tu sauras :</h3><ul>${OBJ[n].items.map(i=>`<li>${i}</li>`).join("")}</ul></div>
+  <p class="lv-regle">Ce livret t’appartient. Personne ne le note. Tu écris ce que tu veux, et tu le montres seulement si tu le décides.</p>
+</section>`;}
+function cerclesSVG(){
+  const R=[150,122,94,66,38],F=["#E3F0EC","#C9E3DC","#A9D3C8","#86C2B3","#5FAE9C"];
+  const lab=CERCLES.slice().reverse();
+  return `<svg class="lv-cercles" viewBox="0 0 320 320" role="img" aria-label="Les cercles de la reconnaissance, de toi à tout être humain">${R.map((r,i)=>`<circle cx="160" cy="160" r="${r}" fill="${F[i]}" stroke="#0B5C63" stroke-width="1.5"/>`).join("")}${lab.map((c,i)=>`<text x="160" y="${i<4?160-R[i]+18:165}" text-anchor="middle" font-size="${i<4?12:13}" font-weight="700" fill="#0B3B40">${c.t}</text>`).join("")}</svg>`;
+}
+VUES["livret-1"]=()=>{
+  const ch=ex("chemin");
+  return `<div class="wrap vue livret">
+  ${livretOutils(1)}
+  ${livretGarde(1,"Reconnaître")}
+  <section class="lv-section">
+    <p class="lv-etape">1. Les mille façons</p>
+    <h2>Tu es reconnu plus souvent que tu ne le crois.</h2>
+    <p>Chaque jour, dans l’établissement, en stage, à la maison, des gens te reconnaissent sans le dire. Et toi aussi, tu reconnais les autres.</p>
+    <ul class="lv-galerie">${galerieP().map(g=>`<li><b>${g.f}</b> ${g.s}</li>`).join("")}</ul>
+    <p class="lv-fort">Tout ça, c’est de la reconnaissance.</p>
+    ${lvQuestion("La dernière fois qu’on t’a reconnu sans le dire ?",3)}
+    ${lvQuestion("La dernière fois que toi, tu as reconnu quelqu’un ?",3)}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">2. Ce qui est reconnu</p>
+    <h2>Tu es bien plus que tes notes.</h2>
+    <p>Quand quelqu’un te reconnaît, qu’est-ce qu’il reconnaît ? Pas seulement ce que tu sais faire.</p>
+    <ul class="lv-quoi">${quoiP().map(q=>`<li><b>${q.t}</b><span>${q.ex.join(" · ")}</span></li>`).join("")}</ul>
+    <p class="lv-fort">Souvent, une même chose est reconnue de plusieurs façons à la fois.</p>
+    <h3 class="lv-saut">À toi d’écrire, pour toi-même</h3>
+    <p>Prends le temps. Il n’y a pas de bonne réponse.</p>
+    ${ECRIRE.map(e=>lvQuestion(e.q,4,e.pistes?"Des pistes : "+e.pistes.join(", ")+".":"")).join("")}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">3. Qui reconnaît ?</p>
+    <h2>Toi d’abord, et tous les autres.</h2>
+    <p>La reconnaissance part de toi et s’élargit, comme des cercles dans l’eau, jusqu’à tout être humain.</p>
+    <div class="lv-cercles-zone">${cerclesSVG()}<dl>${CERCLES.map(c=>`<dt>${c.t}</dt><dd>${c.d} <i>${c.ex}</i></dd>`).join("")}</dl></div>
+    <p class="lv-fort">Tous les cercles comptent. Mais le dernier les contient tous : chacun a droit à être reconnu pour son humanité.</p>
+    ${lvQuestion("Qui t’a reconnu cette semaine ? Dans quel cercle était-il ? Colorie ou entoure ce cercle sur le dessin.",3)}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">4. Égales, mais pas mesurables</p>
+    <h2>Toutes ont de la valeur. Aucune ne se mesure sur la même échelle.</h2>
+    <p>Range ces reconnaissances de la moins importante (1) à la plus importante (5). Puis compare avec ton voisin.</p>
+    <ul class="lv-ranger">${RANGER.map(r=>`<li><span class="case"></span>${r}</li>`).join("")}</ul>
+    ${lvQuestion("Avez-vous le même ordre ? Qu’est-ce qui était difficile ?",3)}
+    <div class="lv-deux"><div><h3>Quand on mesure</h3><p>On compare sur une même échelle : une note, un barème, un classement. C’est utile pour certifier, sélectionner, s’assurer d’un niveau. Mais la mesure crée une hiérarchie : 15 vaut plus que 12.</p></div><div class="lv-reco"><h3>Quand on reconnaît</h3><p>On ne classe pas. Un sourire et un diplôme disent chacun quelque chose de vrai, à un moment, pour quelqu’un. Ils ont tous les deux de la valeur, mais pas la même, et pas sur la même échelle.</p></div></div>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">5. Trois façons de reconnaître</p>
+    <h2>Spontanée, organisée, officielle.</h2>
+    <table class="lv-trio"><thead><tr><th></th><th>Spontanée</th><th>Organisée</th><th>Officielle</th></tr></thead><tbody>
+      <tr><th>Par exemple</th><td>Un merci, un sourire, une confiance accordée.</td><td>Un témoignage écrit, une attestation de stage, des félicitations au conseil de classe, le trophée du club.</td><td>Un diplôme, un certificat.</td></tr>
+      <tr><th>Qui reconnaît ?</th><td>N’importe qui, sur le moment.</td><td>Un groupe, un établissement, une entreprise, avec des règles qu’ils se sont données.</td><td>Une autorité reconnue, selon des règles nationales.</td></tr>
+      <tr><th>Ce qui compte</th><td>La relation.</td><td>Ce que ce groupe trouve important.</td><td>Des critères fixés à l’avance, les mêmes pour tous.</td></tr>
+    </tbody></table>
+    <h3>Elles ne s’opposent pas : elles s’articulent</h3>
+    <p>${ch.sit}</p>
+    <ul class="lv-chemin"><li><b>Spontanée</b> ${ch.spontane}</li><li><b>Organisée</b> ${ch.organise}</li><li><b>Officielle</b> ${ch.officiel}</li></ul>
+    ${lvQuestion("Dans un stage ou un projet que tu as vécu, trouve un exemple de chaque façon.",0)}
+    <div class="lv-trois-ex"><div><b>Spontanée</b>${lvLignes(2)}</div><div><b>Organisée</b>${lvLignes(2)}</div><div><b>Officielle</b>${lvLignes(2)}</div></div>
+    <p class="lv-fort">Tout ne doit pas être officiel pour compter.</p>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">6. Ce que la reconnaissance fait</p>
+    <h2>Être reconnu, ça change quelque chose.</h2>
+    <ul class="lv-ressentis">${ressentisP().map(r=>`<li><b>${r.mot}</b> « ${r.txt} » <i>${r.qui}</i></li>`).join("")}</ul>
+    <p class="lv-petit">Les témoignages sont des exemples.</p>
+    <p>À l’inverse, quand ce qu’on fait n’est jamais vu, on peut finir par douter de soi. Ce n’est pas une fatalité : souvent, on n’a pas encore trouvé qui pouvait le voir. Et chacun peut éviter de rabaisser les autres, en regardant vraiment ce qu’ils font.</p>
+    ${lvQuestion("Comment t’es-tu senti la dernière fois qu’on t’a reconnu ?",3)}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">7. Acteur de la reconnaissance</p>
+    <h2>Tu es acteur de ta reconnaissance. Et de celle des autres.</h2>
+    <div class="lv-deux"><div class="lv-reco"><h3>Pour toi</h3><ul><li>Oser dire ce que tu fais, avec des mots précis.</li><li>Garder des traces de ce que tu réussis.</li><li>Demander un regard à ceux qui t’ont vu agir.</li></ul></div><div class="lv-reco"><h3>Pour les autres</h3><ul><li>Remarquer ce qu’ils font.</li><li>Leur dire, précisément : « Merci d’avoir… », « J’ai vu que tu… ».</li><li>Témoigner pour eux quand ça compte.</li></ul></div></div>
+    <div class="lv-defi"><h3>Le défi</h3><p>Choisis une idée, ou invente la tienne.</p><ul>${DEFIS.map(d=>`<li><span class="case"></span>${d}</li>`).join("")}</ul>${lvQuestion("Qui vas-tu reconnaître, et comment ?",3)}${lvQuestion("Après : comment ça s’est passé ?",3)}</div>
+  </section>
+</div>`;};
+document.addEventListener("click",e=>{if(e.target.closest("#btn-imprimer-livret")){try{window.print();}catch(err){}}});
+
 const GARDE={"r1":"La dernière fois qu’on t’a reconnu sans le dire ?","r2":"La dernière fois que toi, tu as reconnu quelqu’un ?","e-soi":"Que te reconnais-tu à toi-même ?","e-autre":"Que peux-tu reconnaître à quelqu’un ?","e-orga":"Que peut te reconnaître ton établissement, ou ton entreprise de stage ?","e-societe":"Que peuvent te reconnaître ton territoire, la société, ton pays ?","r-qui1":"Qui t’a reconnu cette semaine ? Dans quel cercle était-il ?","r-ressenti":"Comment t’es-tu senti la dernière fois qu’on t’a reconnu ?","r-qui-reco":"Qui vais-je reconnaître aujourd’hui, et comment ?"};
 document.addEventListener("input",e=>{if(e.target.id&&GARDE[e.target.id]!==undefined)REFLEXIONS[e.target.id]=e.target.value;});
 let VUE_PRECEDENTE="";
