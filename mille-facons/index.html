@@ -213,6 +213,9 @@ main:focus{outline:none}
 .ressources-accueil a:hover,.ressources-accueil a:focus-visible{background:#FBE4DE}
 .ressources-accueil b{font-size:1.1rem;color:var(--nav)}
 .ressources-accueil span{font-size:.95rem;color:var(--doux)}
+.ressources-accueil .ress-large{grid-column:1/-1}
+.ressources-accueil .ress-large a{flex-direction:row;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.ressources-accueil .ress-large b::before{content:"↓ "}
 .ressources-accueil .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .testeurs{border-left:6px solid var(--colza);background:#fff;border-radius:0 var(--r-moyen) var(--r-moyen) 0;padding:1rem 1.4rem;max-width:52rem}
 .testeurs h2{font-size:1.15rem;margin:0 0 .3rem}
@@ -1183,6 +1186,7 @@ accueil(){
       <li><a href="#animer"><b>Animer un atelier</b><span>Des fiches pour conduire une séance avec un groupe, étape par étape.</span></a></li>
       <li><a href="#a-propos"><b>À propos</b><span>La démarche, les crédits et la licence du site.</span></a></li>
       <li><a href="https://openbadges.educagri.fr/" target="_blank" rel="noopener"><b>OB-EA <span class="sr">(nouvel onglet)</span></b><span>Formations, générateur d’images et carte des badges de l’enseignement agricole.</span></a></li>
+      <li class="ress-large"><a href="ressources/diaporama-accompagnateurs.pdf" download><b>Diaporama pour les accompagnateurs <span class="sr">(PDF à télécharger)</span></b><span>Comprendre le site, présenter les parcours et mener les ateliers. PDF, 17 diapos, 380 Ko.</span></a></li>
     </ul>
     <aside class="testeurs"><h2>Vous testez le site ?</h2><p>Lisez d’abord <a href="consigne-test.html">la consigne pour les testeurs</a>. Elle explique comment ouvrir le site en mode test pour donner votre avis page par page, et où envoyer vos retours.</p></aside>
   </div>`;
