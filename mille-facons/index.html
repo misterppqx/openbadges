@@ -155,6 +155,17 @@ main:focus{outline:none}
 .lv-suites li .case{margin-top:.25rem}.lv-suites b{color:var(--encre);display:block}.lv-suites i{display:block;color:var(--doux);font-size:.9rem}
 .livret .endos-ex{margin:0}.livret .endos-ex blockquote{margin:.3rem 0 0}
 @media screen and (max-width:860px){.lv-bn,.lv-cartes,.lv-quatre{grid-template-columns:1fr}}
+.lv-coches li{margin:.3rem 0}
+.lv-portes i{display:block;color:var(--bocage);font-size:.85rem;font-style:normal;font-weight:700}
+.lv-cadre{border:2px dashed #8A9597;border-radius:12px;position:relative;margin:.8rem 0;break-inside:avoid}
+.lv-cadre span{position:absolute;top:.4rem;left:.7rem;color:var(--doux);font-size:.9rem}
+.lv-deux-plat > div{border:none;padding:0}
+.lv-modele{border-left:6px solid var(--colza);background:#FFFBE6;padding:.5rem .9rem;margin:.8rem 0;break-inside:avoid}
+.lv-modele p{margin:.2rem 0 0;font-size:.95rem}
+.lv-aide-in{font-weight:400;color:var(--doux)}
+.lv-regards{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.lv-regards b{display:block;color:var(--encre)}.lv-regards span{display:block;font-size:.85rem;color:var(--doux);margin-top:.2rem}
+@media screen and (max-width:860px){.lv-regards{grid-template-columns:1fr}}
 @page{size:A4;margin:13mm 14mm}
 @media print{
   .livret{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2038,7 +2049,7 @@ VUES.animer=()=>`<div class="wrap vue fiche-animation">
   <p class="prose">En option, pour prolonger la séance longue : une séquence d’environ 45 minutes sur les compétences psychosociales et écopsychosociales : <a href="#animer-cps">Animer le Zoom sur les CPS et CEPS</a>.</p>
   <h3 class="sous-titre">Livrets de l’apprenant, à imprimer</h3>
   <p class="prose">Pour travailler sans écran, ou garder une trace entre deux séances : chaque temps existe en livret A4, avec les contenus du site et des espaces pour écrire. Les exemples s’adaptent à la formation choisie.</p>
-  <ul class="prose"><li><a href="#livret-1">Livret 1 : Reconnaître</a></li><li><a href="#livret-2">Livret 2 : Rendre visible</a></li><li>Livret 3 : Agir (à venir)</li><li>Livret du Zoom CPS et CEPS, en option (à venir)</li></ul>
+  <ul class="prose"><li><a href="#livret-1">Livret 1 : Reconnaître</a></li><li><a href="#livret-2">Livret 2 : Rendre visible</a></li><li><a href="#livret-3">Livret 3 : Agir</a></li><li>Livret du Zoom CPS et CEPS, en option (à venir)</li></ul>
   <h3 class="sous-titre">Version courte : 90 minutes, sur un créneau de cours</h3>
   <p class="prose">Une séance sans pause, pour un créneau de cours. Elle ne va pas plus vite : elle retire des écrans. Chaque apprenant garde la même situation du début à la fin. Ce qui est écrit est lu ou relu à deux, rien n’est téléchargé : prévoyez des feuilles.</p>
   <ol class="deroule">
@@ -2419,7 +2430,7 @@ function majPiedPublic(){const z=document.getElementById("pied-public");if(z)z.i
 const REFLEXIONS={};
 
 /* ================= LIVRETS À IMPRIMER ================= */
-Object.assign(T,{"livret-1":0,"livret-2":0});
+Object.assign(T,{"livret-1":0,"livret-2":0,"livret-3":0});
 function lvLignes(n){return `<div class="lignes" aria-hidden="true">${"<span></span>".repeat(n)}</div>`;}
 function lvQuestion(q,n,aide){return `<div class="lv-q"><p class="lv-qt">${q}</p>${aide?`<p class="lv-aide">${aide}</p>`:""}${lvLignes(n)}</div>`;}
 function livretOutils(n){return `<div class="lv-outils pas-imprime">
@@ -2598,6 +2609,122 @@ VUES["livret-2"]=()=>{
       <li><span class="case"></span><div><b>Ouvrir un badge</b> Pour le montrer, le faire grandir avec d’autres, le partager. <i>Plutôt si tu aimerais le montrer, et que ça dure, se partage ou peut servir à d’autres.</i></div></li>
     </ul>
     ${lvQuestion("J’ai choisi… parce que…",3)}
+  </section>
+</div>`;};
+
+function lvCoches(items){return `<ul class="lv-suites lv-coches">${items.map(x=>`<li><span class="case"></span><div>${x}</div></li>`).join("")}</ul>`;}
+function lvEtapes(et){return `<ol class="lv-vie">${et.map(e=>`<li><b>${e.t}</b> ${e.d}</li>`).join("")}</ol>`;}
+function lvCadre(t,h){return `<div class="lv-cadre" style="height:${h}"><span>${t}</span></div>`;}
+function lvFicheBadge(){return `
+    ${lvQuestion("Le nom de ton badge. Court, avec un verbe d’action : « Je… »",1)}
+    ${lvQuestion("Description : ce que tu fais, où, depuis quand. Deux ou trois phrases.",3)}
+    ${lvQuestion("Ce que ton badge reconnaît : ce que quelqu’un comprendra en l’ouvrant.",2)}
+    ${lvQuestion("Tes preuves, une par ligne : photo, récit, document, vidéo…",3)}
+    ${lvQuestion("Les personnes à qui demander un témoignage : nom, et son lien avec toi.",3)}
+    <div class="lv-deux lv-deux-plat"><div><p class="lv-qt">Famille de badge</p>${lvCoches(Object.values(FAMILLES).map(f=>`<b>${f.nom}</b>`))}</div><div><p class="lv-qt">Qui peut le voir ?</p>${lvCoches(CH.visibilite.options)}</div></div>
+    ${lvCadre("Dessine l’image de ton badge","55mm")}`;}
+const PORTES_LIVRET=[
+  {id:"simplement",page:3},{id:"faire",page:4},{id:"reconnaitre",page:6},{id:"demander",page:8},{id:"creer",page:9},{id:"role",page:11}];
+VUES["livret-3"]=()=>{
+  const D=PARCOURS.demander,C=PARCOURS.creer;
+  return `<div class="wrap vue livret">
+  ${livretOutils(3)}
+  ${livretGarde(3,"Agir")}
+  <section class="lv-section">
+    <p class="lv-etape">Choisis une porte</p>
+    <h2>Qu’est-ce que tu veux faire ?</h2>
+    <p>Coche une porte, puis va à sa fiche. Tu peux en faire une autre plus tard.</p>
+    <ul class="lv-suites lv-portes">${PORTES.map((p,i)=>`<li><span class="case"></span><div><b>${i+1}. ${p.t}</b> ${p.d}<i>Fiche ${i+1}, page ${PORTES_LIVRET[i].page}</i></div></li>`).join("")}</ul>
+    <p class="lv-fort">Un badge n’est jamais obligatoire. Tu peux aussi choisir de simplement le dire.</p>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 1</p>
+    <h2>Reconnaître quelqu’un, simplement.</h2>
+    <p>Un merci précis, dit au bon moment, est déjà une reconnaissance forte. Ce qui le rend fort : il dit exactement ce que tu as vu.</p>
+    <div class="lv-deux"><div><h3>Un merci vague</h3><p>« Merci, t’es sympa. »</p></div><div class="lv-reco"><h3>Un merci précis</h3><p>« Merci d’avoir pris ma place à l’astreinte samedi. Grâce à toi, j’ai pu aller voir ma grand-mère. »</p></div></div>
+    ${lvQuestion("À qui ?",1)}
+    ${lvQuestion("Ce que tu as vu : « Merci d’avoir… »",2)}
+    ${lvQuestion("Ce que ça a changé, pour toi ou pour les autres (facultatif)",2)}
+    <p class="lv-qt">Comment le dire ?</p>${lvCoches(FORMES_SIMPLES)}
+    ${lvQuestion("Ta phrase, en entier",3)}
+    <p class="lv-fort">Et maintenant, dis-le. C’est tout.</p>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 2</p>
+    <h2>Faire reconnaître ce que je fais.</h2>
+    <p>Ce que tu fais peut compter ailleurs aussi, pas seulement en cours. Dans quel cadre ?</p>
+    ${lvCoches([...Object.values(CADRES).map(c=>`<b>${c.t}</b> ${c.s}`),"<b>Je commence quelque chose</b> Un stage, un projet, un engagement : ouvre ton badge dès le départ.","<b>J’ai reçu un badge de projet</b> Je documente ma propre contribution."])}
+    <h3>Les étapes</h3>
+    ${lvEtapes([{t:"Nomme ce que tu fais",d:"Une phrase qui commence par « Je… », avec un verbe d’action. Pas « je suis motivé » : « j’ai assuré l’astreinte seul pendant trois week-ends »."},{t:"Garde des traces",d:"Photos, récits, documents, vidéos : ce qui montre ce que tu as fait."},{t:"Demande un témoignage",d:"À quelqu’un qui t’a vu faire. La fiche 4 t’aide à formuler ta demande."},{t:"Choisis ta famille de badge",d:"Ton enseignant d’ESC, le CDI ou l’association des apprenants peuvent t’aider à le créer."},{t:"Décide à qui tu le montres",d:"Un maître de stage, un employeur, une école, ta famille… ou personne pour l’instant."}])}
+    <h3 class="lv-saut">Mon badge</h3>
+    ${lvFicheBadge()}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 3</p>
+    <h2>Reconnaître quelqu’un avec un badge.</h2>
+    <p>La reconnaissance va dans tous les sens : entre apprenants, des apprenants vers les adultes, vers le territoire. Qui veux-tu reconnaître ?</p>
+    ${lvCoches(Object.values(CIBLES).map(c=>`<b>${c.t}</b> ${c.s}`))}
+    <h3>Les étapes</h3>
+    ${lvEtapes([{t:"Repère ce qu’il ou elle a fait",d:"Pas la personne en général : ce qu’elle fait, concrètement. Quoi, quand, avec qui."},{t:"Dis-le d’abord",d:"Souvent, un mot suffit."},{t:"Choisis la forme",d:"Endosser son badge, s’il en a un, ou lui émettre un badge de reconnaissance, seul ou avec ta classe, ton groupe, l’association des apprenants."},{t:"Écris pourquoi",d:"Ce que tu as vu, quand, et ce que ça a changé. Trois phrases suffisent."},{t:"Remets-le, et laisse-le décider",d:"En personne, c’est mieux. Le badge est à lui : c’est lui qui choisit de le montrer."}])}
+    <p class="lv-qt">Je choisis :</p>${lvCoches(["<b>D’endosser son badge</b>","<b>De lui émettre un badge de reconnaissance</b>, seul ou avec d’autres"])}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 3 (suite)</p>
+    <h2>Mon témoignage</h2>
+    ${lvQuestion("Pour qui ? Son nom, et son lien avec moi.",1)}
+    ${lvQuestion("Si c’est un badge de reconnaissance : son nom. « Transmettre son métier », « Accueillir les nouveaux »…",1)}
+    ${INGREDIENTS.map(i=>lvQuestion(`${i.t}. <span class="lv-aide-in">${i.d}</span>`,2)).join("")}
+    <div class="lv-modele"><b>Un modèle, si tu veux</b><p>${(PARCOURS["reco-tuteur"].modele||"").replace(/\n/g,"<br>")}</p></div>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 4</p>
+    <h2>Demander à être reconnu.</h2>
+    <p>${D.intro}</p>
+    ${lvEtapes(D.et)}
+    ${lvQuestion("Ce que je veux faire reconnaître, en une phrase",1)}
+    ${lvQuestion("À qui je demande, et pourquoi cette personne : elle était là",1)}
+    ${lvQuestion("Mon message",5)}
+    <div class="lv-modele"><b>Un modèle, si tu veux</b><p>${(D.modele||"").replace(/\n/g,"<br>")}</p></div>
+    <p class="lv-petit">Pour la personne qui écrira, rappelle les quatre ingrédients : ${INGREDIENTS.map(i=>i.t.toLowerCase()).join(", ")}.</p>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 5</p>
+    <h2>Créer un badge avec d’autres.</h2>
+    <p>${C.intro}</p>
+    ${lvEtapes(C.et)}
+    <h3 class="lv-saut">Notre badge</h3>
+    ${lvQuestion("L’engagement qui n’est reconnu nulle part",2)}
+    ${lvQuestion("Son nom, qui vous ressemble, avec un verbe d’action",1)}
+    ${lvQuestion("Ce qui le montre : les traces et les témoignages qui disent « oui, c’est bien ça »",3)}
+    ${lvQuestion("À qui le proposer : toutes les personnes qui ont participé",2)}
+    ${lvQuestion("Qui peut l’endosser ?",2)}
+    ${lvQuestion("Qui l’émet ? Votre groupe, l’association des apprenants, l’établissement…",1)}
+    ${lvCadre("Dessinez l’image de votre badge","50mm")}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Fiche 6</p>
+    <h2>Faire reconnaître mon rôle.</h2>
+    <p>Certains rôles existent dans tous les établissements. Ils sont reconnus par des badges de rôle, définis par l’établissement. Toi, tu y ajoutes tes preuves et tes témoins. Quel rôle tiens-tu ?</p>
+    ${lvCoches(Object.values(ROLES_DEF).map(r=>`<b>${r.nom}</b> ${r.court}`))}
+    <p class="lv-petit">La description de ces badges est fixée par ton établissement : demande-la. Ceux du site sont des exemples.</p>
+    ${lvQuestion("Ce que tu as fait dans ce rôle, une chose par ligne, avec la date",5)}
+    ${lvQuestion("Les personnes à qui demander un témoignage : nom, et son lien avec toi",3)}
+    ${lvQuestion("Ce que ce rôle t’a appris",3)}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Les trois regards, par groupes de trois</p>
+    <h2>Une même expérience, trois regards.</h2>
+    <p>Le professionnel voit le métier. L’enseignant ou le formateur voit le lien avec la formation. L’apprenant dit ce qu’il fait. Aucun regard ne suffit seul. Choisissez une situation de stage vécue par l’un de vous. Chacun joue un rôle et écrit son regard avec les quatre ingrédients.</p>
+    ${lvQuestion("La situation, et le badge qui irait",2)}
+    <div class="lv-regards">${["Le regard du professionnel","Le regard du formateur","Le regard de l’apprenant"].map(r=>`<div><b>${r}</b><span>Joué par :</span>${lvLignes(5)}</div>`).join("")}</div>
+    ${lvQuestion("Qu’est-ce que chaque regard voit que les autres ne voient pas ?",3)}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">Pour finir</p>
+    <h2>Et maintenant ?</h2>
+    ${lvQuestion("Un regard que je vais demander, ou que je vais donner",3)}
+    ${lvQuestion("Ce que je retiens de ces trois temps",4)}
+    <div class="lv-deux"><div class="lv-reco"><h3>Les règles</h3><ul><li>C’est toi qui décides.</li><li>Rien n’est noté.</li><li>Un badge n’est jamais obligatoire.</li><li>Pas d’informations personnelles sur d’autres personnes.</li></ul></div><div><h3>Pour aller plus loin</h3><p>Le Zoom sur les compétences psychosociales et écopsychosociales : ce qui se joue en toi, avec les autres et avec le monde. Demande à ton animateur.</p></div></div>
   </section>
 </div>`;};
 document.addEventListener("click",e=>{if(e.target.closest("#btn-imprimer-livret")){try{window.print();}catch(err){}}});
