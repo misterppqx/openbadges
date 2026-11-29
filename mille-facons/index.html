@@ -125,6 +125,32 @@ main:focus{outline:none}
 .lv-petit{font-size:.85rem;color:var(--doux)}
 .lv-defi{border:2px solid var(--colza);border-radius:12px;padding:.4rem 1rem .8rem;margin-top:1rem}
 @media screen and (max-width:860px){.lv-galerie,.lv-quoi,.lv-ressentis,.lv-deux,.lv-trois-ex,.lv-cercles-zone{grid-template-columns:1fr}.lv-ident{grid-template-columns:1fr}}
+.lv-formes th:first-child,.lv-formes tbody th{width:9rem}
+.lv-bn{display:grid;grid-template-columns:150px 1fr;gap:1.2rem;align-items:start}
+.lv-bn figure{margin:0;text-align:center}.lv-bn img{width:140px;height:auto}.lv-bn figcaption{font-size:.8rem;color:var(--doux)}
+.lv-bn dl{margin:0}.lv-bn dt{font-weight:800;color:var(--encre)}.lv-bn dd{margin:0 0 .4rem}
+.lv-cartes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.lv-cartes > div{border:2px solid #0B5C63;border-radius:12px;padding:.5rem .8rem}
+.lv-cartes b{font-family:"Baloo 2",sans-serif;color:var(--encre);font-size:1.1rem}.lv-cartes p{margin:.2rem 0 0;font-size:.95rem}
+.lv-quatre{grid-template-columns:1fr 1fr}
+.lv-familles{list-style:none;padding:0}
+.lv-familles li{display:flex;gap:.8rem;align-items:flex-start;margin:.5rem 0;break-inside:avoid}
+.lv-familles svg{flex:none}.lv-familles b{color:var(--encre)}
+.lv-familles i,.lv-familles span{display:block;font-size:.9rem}.lv-familles span{color:var(--doux)}
+.lv-etape-suite{margin-top:1.6rem}
+.lv-vie li{margin:.3rem 0}.lv-vie b{color:var(--encre)}
+.lv-ing li{margin:.25rem 0}.lv-ing b{color:var(--encre)}
+.lv-champ{display:inline-block;min-width:60%;border-bottom:1px solid #555;height:1.1rem;vertical-align:bottom}
+.lv-jeu{padding-left:1.2rem}.lv-jeu > li{margin:.6rem 0 1rem;break-inside:avoid}
+.lv-int{margin:.2rem 0 .4rem .3rem}.lv-int p{margin:0}
+.lv-opts{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.2rem!important}
+.lv-opts > span{display:inline-flex;gap:.4rem;align-items:center}
+.lv-opts .case,.lv-bous .case,.lv-suites .case{width:1.1rem;height:1.1rem;border-radius:4px}
+.lv-bous td:not(:first-child),.lv-bous th:not(:first-child){width:6rem;text-align:center}
+.lv-suites{list-style:none;padding:0}.lv-suites li{display:flex;gap:.7rem;align-items:flex-start;margin:.5rem 0}
+.lv-suites li .case{margin-top:.25rem}.lv-suites b{color:var(--encre);display:block}.lv-suites i{display:block;color:var(--doux);font-size:.9rem}
+.livret .endos-ex{margin:0}.livret .endos-ex blockquote{margin:.3rem 0 0}
+@media screen and (max-width:860px){.lv-bn,.lv-cartes,.lv-quatre{grid-template-columns:1fr}}
 @page{size:A4;margin:13mm 14mm}
 @media print{
   .livret{max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2008,7 +2034,7 @@ VUES.animer=()=>`<div class="wrap vue fiche-animation">
   <p class="prose">En option, pour prolonger la séance longue : une séquence d’environ 45 minutes sur les compétences psychosociales et écopsychosociales : <a href="#animer-cps">Animer le Zoom sur les CPS et CEPS</a>.</p>
   <h3 class="sous-titre">Livrets de l’apprenant, à imprimer</h3>
   <p class="prose">Pour travailler sans écran, ou garder une trace entre deux séances : chaque temps existe en livret A4, avec les contenus du site et des espaces pour écrire. Les exemples s’adaptent à la formation choisie.</p>
-  <ul class="prose"><li><a href="#livret-1">Livret 1 : Reconnaître</a></li><li>Livret 2 : Rendre visible, et livret 3 : Agir (à venir)</li><li>Livret du Zoom CPS et CEPS, en option (à venir)</li></ul>
+  <ul class="prose"><li><a href="#livret-1">Livret 1 : Reconnaître</a></li><li><a href="#livret-2">Livret 2 : Rendre visible</a></li><li>Livret 3 : Agir (à venir)</li><li>Livret du Zoom CPS et CEPS, en option (à venir)</li></ul>
   <h3 class="sous-titre">Version courte : 90 minutes, sur un créneau de cours</h3>
   <p class="prose">Une séance sans pause, pour un créneau de cours. Elle ne va pas plus vite : elle retire des écrans. Chaque apprenant garde la même situation du début à la fin. Ce qui est écrit est lu ou relu à deux, rien n’est téléchargé : prévoyez des feuilles.</p>
   <ol class="deroule">
@@ -2389,7 +2415,7 @@ function majPiedPublic(){const z=document.getElementById("pied-public");if(z)z.i
 const REFLEXIONS={};
 
 /* ================= LIVRETS À IMPRIMER ================= */
-Object.assign(T,{"livret-1":0});
+Object.assign(T,{"livret-1":0,"livret-2":0});
 function lvLignes(n){return `<div class="lignes" aria-hidden="true">${"<span></span>".repeat(n)}</div>`;}
 function lvQuestion(q,n,aide){return `<div class="lv-q"><p class="lv-qt">${q}</p>${aide?`<p class="lv-aide">${aide}</p>`:""}${lvLignes(n)}</div>`;}
 function livretOutils(n){return `<div class="lv-outils pas-imprime">
@@ -2478,6 +2504,95 @@ VUES["livret-1"]=()=>{
     <h2>Tu es acteur de ta reconnaissance. Et de celle des autres.</h2>
     <div class="lv-deux"><div class="lv-reco"><h3>Pour toi</h3><ul><li>Oser dire ce que tu fais, avec des mots précis.</li><li>Garder des traces de ce que tu réussis.</li><li>Demander un regard à ceux qui t’ont vu agir.</li></ul></div><div class="lv-reco"><h3>Pour les autres</h3><ul><li>Remarquer ce qu’ils font.</li><li>Leur dire, précisément : « Merci d’avoir… », « J’ai vu que tu… ».</li><li>Témoigner pour eux quand ça compte.</li></ul></div></div>
     <div class="lv-defi"><h3>Le défi</h3><p>Choisis une idée, ou invente la tienne.</p><ul>${DEFIS.map(d=>`<li><span class="case"></span>${d}</li>`).join("")}</ul>${lvQuestion("Qui vas-tu reconnaître, et comment ?",3)}${lvQuestion("Après : comment ça s’est passé ?",3)}</div>
+  </section>
+</div>`;};
+
+VUES["livret-2"]=()=>{
+  const J=jeuP();
+  return `<div class="wrap vue livret">
+  ${livretOutils(2)}
+  ${livretGarde(2,"Rendre visible")}
+  <section class="lv-section">
+    <p class="lv-etape">1. Les formes de la reconnaissance</p>
+    <h2>La reconnaissance prend mille formes. Chacune a son usage.</h2>
+    <p>Un sourire, une poignée de main, un prix, un diplôme… Aucune forme n’est meilleure que les autres. Chacune sert à quelque chose, avec sa force et sa limite.</p>
+    ${USAGES.map(g=>`<h3>${g.pour}</h3><table class="lv-trio lv-formes"><thead><tr><th>Forme</th><th>Sa force</th><th>Sa limite</th></tr></thead><tbody>${g.formes.map(f=>`<tr><th>${f.f}</th><td>${f.force}</td><td>${f.limite}</td></tr>`).join("")}</tbody></table>`).join("")}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">1. Les formes de la reconnaissance (suite)</p>
+    <h2>Quelle forme pour quelle situation ?</h2>
+    <p>Pour chaque situation, écris la ou les formes qui iraient. Souvent, plusieurs vont ensemble.</p>
+    ${SITUATIONS_FORMES.map(x=>lvQuestion(x.s,2)).join("")}
+    <div class="lv-deux"><div><h3>Elles se complètent</h3><p>Un merci, un diplôme et une attestation peuvent reconnaître la même personne, pour des choses différentes. Chacune a sa place.</p></div><div class="lv-reco"><h3>Il reste une question</h3><p>Certaines reconnaissances comptent pour ton parcours, mais s’effacent, restent dans un tiroir ou ne te suivent pas. Comment les rendre visibles, les garder avec toi et les enrichir avec le regard des autres ?</p></div></div>
+    <p class="lv-petit">La vidéo du badge numérique : youtu.be/dgr9E09cq_U</p>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">2. Le badge numérique</p>
+    <h2>Un badge numérique, c’est quoi ?</h2>
+    <p>Tu connais les écussons cousus sur une veste, ou les médailles d’un club. Un badge numérique, c’est un peu pareil, mais en numérique, et avec toute l’histoire à l’intérieur.</p>
+    <div class="lv-bn"><figure><img src="${BADGE_ECO}" alt="Le badge « Je suis écoresponsable » de l’enseignement agricole"><figcaption>Un vrai badge de l’enseignement agricole</figcaption></figure>
+    <dl>
+      <dt>Une image…</dt><dd>On la voit d’un coup d’œil, comme un écusson.</dd>
+      <dt>… avec des informations à l’intérieur</dt><dd>Ce que le badge reconnaît, qui l’a délivré, à qui, quand. Et parfois des preuves (photos, récits) et des témoignages de personnes qui ont vu.</dd>
+      <dt>Qui peut en créer ?</dt><dd>Tout le monde : toi, un groupe, un établissement, une entreprise, une association.</dd>
+      <dt>Où est-il rangé ?</dt><dd>Dans un espace en ligne à toi. Il te suit, même quand tu quittes l’établissement.</dd>
+      <dt>Comment le montrer ?</dt><dd>Par un lien, dans un CV, un portfolio, un dossier de candidature. C’est toi qui choisis à qui.</dd>
+      <dt>Pourquoi « ouvert » ?</dt><dd>Les badges suivent un format commun, Open Badges : ils peuvent être lus et vérifiés avec tous les outils compatibles. Vérifier un badge confirme d’où il vient et qu’il n’a pas été modifié ; ce que la personne sait faire, ce sont les preuves et les témoignages qui le montrent.</dd>
+    </dl></div>
+    <div class="lv-deux"><div><h3>Ce que ce n’est pas</h3><ul><li>Pas une note : personne ne te classe.</li><li>Pas un diplôme : il ne remplace pas la certification.</li><li>Pas une obligation : tu décides d’en avoir ou non.</li></ul></div><div class="lv-reco"><h3>Ce que c’est</h3><p>Une façon de rendre visible une reconnaissance qui compte, pour qu’elle dure, qu’elle circule avec toi, et qu’elle grandisse avec le regard des autres. Une forme parmi d’autres, pour cet usage-là.</p></div></div>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">3. Un badge de plus près</p>
+    <h2>Un badge, c’est quoi ?</h2>
+    <p>Ce qui rend un badge différent d’une note ou d’une attestation, en quatre cartes.</p>
+    <div class="lv-cartes">${CARTES.map(c=>`<div><b>${c.t}</b><p>${c.v}</p></div>`).join("")}</div>
+    ${lvQuestion("Avec tes mots : qu’est-ce qui distingue un badge d’une note ?",3)}
+    <h3>Lis un badge</h3>
+    <p>Ouvre un badge avec l’animateur, sur le site, ou regarde celui qu’il projette. Puis réponds.</p>
+    <div class="lv-trois-ex lv-quatre"><div><b>Qui l’a émis ?</b>${lvLignes(2)}</div><div><b>Pour quoi ?</b>${lvLignes(2)}</div><div><b>Quelles preuves ?</b>${lvLignes(2)}</div><div><b>Quels témoignages ?</b>${lvLignes(2)}</div></div>
+    <p class="lv-petit">Un badge collectif, c’est le même badge proposé à chaque personne qui a participé. Chacun le documente avec sa propre contribution et reçoit ses propres endossements.</p>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">4. Les familles de badges</p>
+    <h2>Il n’y a pas qu’une sorte de badge.</h2>
+    <ul class="lv-familles">${Object.entries(FAMILLES).map(([k,f])=>`<li>${badgeSVG(k,56)}<div><b>${f.nom}</b> ${f.court}<i>${f.ex}</i><span>${f.qui}</span></div></li>`).join("")}</ul>
+    ${lvQuestion("Pense à quelque chose que tu fais. Quelle famille de badge lui irait, et pourquoi ?",3)}
+    <p class="lv-etape lv-etape-suite">5. La vie d’un badge</p>
+    <h2>Un badge, ça vit.</h2>
+    <p>Il peut être proposé dès le départ, se remplir en route et continuer à vivre après. Le badge d’Inès, avant, pendant et après sa mobilité :</p>
+    <ol class="lv-vie">${VIE.map(v=>`<li><b>${v.t}</b> ${v.d}</li>`).join("")}</ol>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">6. L’endossement</p>
+    <h2>Endosser, c’est reconnaître par écrit.</h2>
+    <p>Un endossement, c’est un témoignage ajouté au badge de quelqu’un d’autre : quelqu’un prend le temps de dire ce qu’il a vu, et signe. Il tient en quatre ingrédients.</p>
+    <ol class="lv-ing">${INGREDIENTS.map(i=>`<li class="ing-${i.k}"><b>${i.t}</b> ${i.d}</li>`).join("")}</ol>
+    <div class="lv-deux"><div><h3>Trop vague</h3><p>« Lucas est motivé et très gentil. »</p><p class="lv-petit">Gentil, mais personne ne sait ce que Lucas a fait, ni qui le dit.</p></div><div class="lv-reco"><h3>Qui parle</h3>${exempleEndos(ENDOS_EX[0])}</div></div>
+    <h3>À toi : écris un endossement pour un camarade</h3>
+    <p>Pour le badge de : <span class="lv-champ"></span></p>
+    ${INGREDIENTS.map(i=>lvQuestion(i.t,2)).join("")}
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">7. S’exercer</p>
+    <h2>Une situation, deux intentions.</h2>
+    <p>Chaque situation revient deux fois, avec une raison différente. Coche ce que tu choisirais. Il n’y a pas de bonne réponse : regarde ce que ton choix produit, et pour qui.</p>
+    <ol class="lv-jeu">${J.map(q=>`<li><p class="lv-qt">${q.s}</p>${q.in.map((n,k)=>`<div class="lv-int"><p><i>${k?"Ou bien :":"Si…"}</i> ${n.i}</p><p class="lv-opts">${OPTS_JEU.map(o=>`<span><span class="case"></span>${o[1]}</span>`).join("")}</p></div>`).join("")}</li>`).join("")}</ol>
+  </section>
+  <section class="lv-section">
+    <p class="lv-etape">8. La boussole</p>
+    <h2>Faut-il le rendre visible ?</h2>
+    <p>Toute reconnaissance n’a pas besoin d’un badge. Pense à quelque chose que tu fais ou que tu as fait :</p>
+    ${lvLignes(1)}
+    <table class="lv-trio lv-bous"><thead><tr><th>Question</th><th>Oui</th><th>Pas vraiment</th></tr></thead><tbody>${BOUSSOLE.map(q=>`<tr><td>${q}</td><td><span class="case"></span></td><td><span class="case"></span></td></tr>`).join("")}</tbody></table>
+    <h3>Plusieurs suites sont possibles</h3>
+    <p>Il n’y a pas une bonne réponse. Coche celle que tu choisis.</p>
+    <ul class="lv-suites">
+      <li><span class="case"></span><div><b>Remercier</b> Dire merci, à celui qui t’a reconnu ou à celui que tu reconnais. Ça suffit souvent.</div></li>
+      <li><span class="case"></span><div><b>Garder une trace pour toi</b> Quelques mots, une date, une photo. <i>Plutôt si ça compte dans la durée, ou si ça va continuer.</i></div></li>
+      <li><span class="case"></span><div><b>Demander un témoignage</b> Quelqu’un a vu ce que tu fais : demande-lui de l’écrire. <i>Plutôt si d’autres peuvent en témoigner.</i></div></li>
+      <li><span class="case"></span><div><b>Ouvrir un badge</b> Pour le montrer, le faire grandir avec d’autres, le partager. <i>Plutôt si tu aimerais le montrer, et que ça dure, se partage ou peut servir à d’autres.</i></div></li>
+    </ul>
+    ${lvQuestion("J’ai choisi… parce que…",3)}
   </section>
 </div>`;};
 document.addEventListener("click",e=>{if(e.target.closest("#btn-imprimer-livret")){try{window.print();}catch(err){}}});
