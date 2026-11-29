@@ -76,6 +76,18 @@ main:focus{outline:none}
 @keyframes apparait{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .temps{color:var(--bocage);font-weight:700;margin-bottom:.4rem;font-size:1rem}
 
+/* ---------- objectifs ---------- */
+.objectifs{border-left:6px solid var(--bocage);background:#F2F8F7;border-radius:0 var(--r-petit) var(--r-petit) 0;padding:.7rem 1.1rem;margin:0 0 1.6rem;max-width:58rem}
+.objectifs summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.objectifs ul{margin:.5rem 0 .2rem;padding-left:1.2rem}
+.objectifs li{margin-bottom:.25rem}
+.obj-fiche{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.6rem}
+.obj-fiche section{border:2px solid #D6E6E3;border-radius:var(--r-petit);padding:.8rem 1.1rem}
+.obj-fiche h4{margin:0 0 .3rem;color:var(--encre)}
+.obj-fiche p{margin:0 0 .3rem}
+.obj-fiche ol{margin:0;padding-left:1.3rem}
+@media (max-width:860px){.obj-fiche{grid-template-columns:1fr}}
+
 /* ---------- accueil : porte d’entrée ---------- */
 .porte h1{margin-bottom:.2rem}
 .porte .intro{max-width:52rem}
@@ -1014,6 +1026,30 @@ Object.entries(CADRES).forEach(([k,c])=>{
 
 /* ================= VUES ================= */
 const $app=document.getElementById("app");
+/* ---------- objectifs pédagogiques ---------- */
+const OBJ={
+  1:{items:[
+    "repérer une reconnaissance dans une situation que tu as vécue, même quand personne ne l’a dite ;",
+    "dire qui reconnaît : toi-même, un proche, un collègue, ton établissement, ton entreprise, la société ;",
+    "distinguer une reconnaissance spontanée, organisée ou officielle, et expliquer qu’elles se complètent ;",
+    "expliquer pourquoi les reconnaissances ne se mesurent pas et ne se classent pas ;",
+    "décrire ce qu’une reconnaissance produit chez celui qui la reçoit et chez celui qui la donne ;",
+    "reconnaître quelqu’un de façon précise : dire ce qu’il a fait et ce que ça a permis, sans le juger."]},
+  2:{items:[
+    "situer le badge numérique parmi les autres formes de reconnaissance : quand il est utile, quand une autre forme suffit ;",
+    "expliquer ce qui distingue un badge d’une note ou d’une attestation ;",
+    "lire un badge : qui l’a émis, pour quoi, avec quelles preuves et quels témoignages ;",
+    "expliquer ce que la vérification d’un badge garantit, et ce qu’elle ne garantit pas à elle seule ;",
+    "distinguer les familles de badges : personnel, de projet, de pratique, celui que tu donnes ;",
+    "choisir une suite pour une reconnaissance qui compte, et expliquer ton choix."]},
+  3:{items:[
+    "écrire un témoignage précis pour quelqu’un d’autre ;",
+    "préparer ton propre badge, ou ta demande de témoignage, à partir d’une situation que tu as vécue."]}
+};
+function objectifs(n){
+  const ouvert=!window.matchMedia("(max-width:860px)").matches;
+  return `<details class="objectifs"${ouvert?" open":""}><summary>À la fin de ce temps, tu sauras…</summary><ul>${OBJ[n].items.map(i=>`<li>${i}</li>`).join("")}</ul></details>`;
+}
 const T={accueil:0,apprenants:0,"mille-facons":1,boussole:2,"badge-cest-quoi":2,familles:2,"vie-badge":2,jeu:2,parcours:3,faire:3,reconnaitre:3};
 function temps(v){return T[v]!==undefined?T[v]:3;}
 
@@ -1071,6 +1107,7 @@ apprenants(){
     <p class="temps">Temps 1 sur 3</p>
     <h2>Tu es reconnu plus souvent que tu ne le crois.</h2>
     <p class="intro">Chaque jour, dans l’établissement, en stage, à la maison, des gens te reconnaissent sans le dire. Et toi aussi, tu reconnais les autres.</p>
+    ${objectifs(1)}
     
     <ul class="galerie">${galerieP().map(g=>`<li><span class="forme">${g.f}</span><p>${g.s}</p></li>`).join("")}</ul>
     <p class="message-fort">Tout ça, c’est de la reconnaissance.</p>
@@ -1179,6 +1216,7 @@ parcours(){
     <p class="temps">Temps 3 sur 3</p>
     <h2>Qu’est-ce que tu veux faire ?</h2>
     <p class="intro">Choisis une porte. Chaque parcours te dit quel badge pourrait aller, comment s’y prend la reconnaissance au quotidien, et les étapes pour avancer.</p>
+    ${objectifs(3)}
     <ul class="portes">${PORTES.map(p=>`<li><a class="coins" href="#${p.id}" style="--c:${p.c}"><span><strong>${p.t}</strong><span class="desc">${p.d}</span></span><span class="fl" aria-hidden="true">›</span></a></li>`).join("")}</ul>
     <div class="perdu"><strong>Tu ne sais pas trop ?</strong> Commence par <a href="#mille-facons">les mille façons de reconnaître</a>, ou passe par <a href="#boussole">la boussole</a>. Pour voir comment un badge est construit : <a href="#badge-cest-quoi">ouvre un badge</a>, découvre <a href="#familles">les familles</a> ou <a href="#ecrire-endossement">l’endossement</a>.</div>
     <a class="z-entree coins" href="#cps"><span><strong>Pour aller plus loin : Zoom sur les CPS et CEPS</strong><span class="desc">Ce qui se joue en toi, avec les autres et avec le monde. Comment le repérer, le faire voir par d’autres et, si tu veux, le rendre visible.</span></span><span class="fl" aria-hidden="true">›</span></a>
@@ -1829,6 +1867,7 @@ VUES.formes=()=>`<div class="wrap vue">
   <p class="temps">Temps 2 sur 3, rendre visible</p>
   <h2>La reconnaissance prend mille formes. Chacune a son usage.</h2>
   <p class="intro">Un sourire, une poignée de main, un prix, un diplôme… Aucune forme n’est meilleure que les autres. Chacune sert à quelque chose, avec sa force et sa limite.</p>
+  ${objectifs(2)}
   <div class="usages">${USAGES.map(g=>`<section class="usage-groupe"><h3>${g.pour}</h3><div class="usage-formes">${g.formes.map(f=>`<article class="usage"><h4>${f.f}</h4><p><span class="u-lab">Sa force</span>${f.force}</p><p><span class="u-lab">Sa limite</span>${f.limite}</p></article>`).join("")}</div></section>`).join("")}</div>
   <h3 class="sous-titre">Quelle forme pour quelle situation ?</h3>
   <p class="prose">Réfléchis d’abord, puis compare avec nos idées. Souvent, plusieurs formes vont ensemble.</p>
@@ -1863,6 +1902,12 @@ VUES.animer=()=>`<div class="wrap vue fiche-animation">
   <h2>Animer un atelier de découverte</h2>
   <p class="intro">Une séance longue, d’environ 2 h 50 pause comprise, pour découvrir la reconnaissance puis les badges, en lycée agricole comme en MFR. Le site sert de support : projeté pour le groupe, puis sur téléphone ou ordinateur pour chacun.</p>
   <div class="actions pas-imprime"><button class="btn plein" type="button" id="btn-imprimer">Imprimer cette fiche</button></div>
+  <h3 class="sous-titre">Objectifs</h3>
+  <p class="prose">Les mêmes pour tous, de la 4e au BTS, et formulés comme les apprenants les lisent au début de chaque temps.</p>
+  <div class="obj-fiche">
+    <section><h4>Module 1 : la reconnaissance (Temps 1)</h4><p>Après ce module, tu sauras :</p><ol>${OBJ[1].items.map(i=>`<li>${i}</li>`).join("")}</ol></section>
+    <section><h4>Module 2 : les badges numériques (Temps 2 et 3)</h4><p>Après ce module, tu sauras :</p><ol>${[...OBJ[2].items,...OBJ[3].items].map(i=>`<li>${i}</li>`).join("")}</ol></section>
+  </div>
   <div class="anim-cadre">
     <div><h3>Pour qui</h3><p>Un groupe de 8 à 30 apprenants, idéalement au retour d’une période de stage ou d’alternance.</p></div>
     <div><h3>Matériel</h3><p>Un vidéoprojecteur. Des téléphones ou ordinateurs pour le temps des parcours (facultatif). Des feuilles pour l’exercice des trois regards.</p></div>
@@ -1895,7 +1940,7 @@ VUES.animer=()=>`<div class="wrap vue fiche-animation">
     <li><span class="duree">25 min</span><div><strong>Les parcours</strong><p>Chacun choisit une porte dans <a href="#parcours">les parcours</a> et va jusqu’à l’atelier. Ceux qui le souhaitent téléchargent leur fiche ou leur demande d’endossement.</p></div></li>
     <li><span class="duree">10 min</span><div><strong>Clôture</strong><p>Tour de table : « Un regard que je vais demander, ou que je vais donner. » Rappeler les règles : c’est toi qui décides, rien n’est noté.</p></div></li>
   </ol>
-  <p class="prose">Pour prolonger, une séquence d’environ 45 minutes sur les compétences psychosociales et écopsychosociales : <a href="#animer-cps">Animer le Zoom sur les CPS et CEPS</a>.</p>
+  <p class="prose">En option, pour prolonger la séance longue : une séquence d’environ 45 minutes sur les compétences psychosociales et écopsychosociales : <a href="#animer-cps">Animer le Zoom sur les CPS et CEPS</a>.</p>
   <h3 class="sous-titre">Adapter les exemples à votre groupe</h3>
   <p class="prose">Partagez le lien qui correspond à votre groupe : le site s’ouvre avec des exemples adaptés. Pour l’instant, l’adaptation concerne le temps 1, Reconnaître.</p>
   <ul class="prose liens-publics"><li><a href="#public-college">4e, 3e ou 2nde pro</a> : adresse se terminant par <code>#public-college</code></li><li><a href="#public-bac">1re ou Tle, Bac pro ou STAV</a> : <code>#public-bac</code></li><li><a href="#public-bts">BTS</a> : <code>#public-bts</code></li></ul>
